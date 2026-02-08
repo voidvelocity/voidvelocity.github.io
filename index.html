@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI小火箭 - AI创作者 & 大模型全栈工程师</title>
+    <meta name="description" content="AI小火箭的个人主页，分享AI知识、作品与技术感悟。">
+    <style>
+        /* --- 全局变量与重置 --- */
+        :root {
+            --primary-color: #4f46e5; /* 科技蓝 */
+            --primary-hover: #4338ca;
+            --primary-light: #e0e7ff;
+            --secondary-color: #10b981;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --bg-body: #f3f4f6; /* 稍微深一点的背景，突出卡片 */
+            --bg-card: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --max-width: 1100px;
+            --sidebar-width: 280px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* --- 布局容器 --- */
+        .wrapper {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: grid;
+            grid-template-columns: 1fr; /* 默认移动端：单列 */
+            gap: 2rem;
+        }
+        /* --- 左侧边栏 --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-light);
+            margin-bottom: 1rem;
+        }
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        /* 统计数据 */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            width: 100%;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        /* 侧边栏导航 */
+        .side-nav {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .side-nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .side-nav a:hover, .side-nav a.active {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+        /* --- 右侧主要内容 --- */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .section-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        /* 关于部分 (核心改动: 两行布局) */
+        .about-item {
+            margin-bottom: 2rem;
+        }
+        /* 去掉最后一个元素的底边距 */
+        .about-item:last-child {
+            margin-bottom: 0;
+        }
+        .about-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .tag {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        /* --- 项目展示 --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            border: 1px solid #f3f4f6;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        .project-card-link {
+            display: block;
+            text-decoration: none; /* 去掉下划线 */
+            color: inherit;        /* 继承父级文字颜色 */
+        }
+        /* 可选：鼠标悬停时的视觉反馈 */
+        .project-card:hover {
+        opacity: 0.9;
+        cursor: pointer;
+        }
+        .project-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+        .project-content {
+            padding: 1.25rem;
+        }
+        .project-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        .project-meta {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        /* --- 分享列表 --- */
+        .shares-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .share-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .share-item:hover {
+            background-color: #f9fafb;
+        }
+        .share-thumb {
+            width: 120px;
+            height: 70px;
+            border-radius: 6px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .share-title {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        .share-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        /* --- Footer --- */
+        .footer-content {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        /* --- 响应式适配 (核心逻辑) --- */
+        @media (min-width: 768px) {
+            .wrapper {
+                grid-template-columns: var(--sidebar-width) 1fr; /* 左侧固定宽度，右侧自适应 */
+                align-items: start;
+            }
+            .sidebar {
+                position: sticky; /* 桌面端吸顶效果 */
+                top: 2rem;
+                align-items: flex-start; /* 内容左对齐 */
+                text-align: left;
+            }
+            .avatar {
+                margin-bottom: 1.5rem;
+            }
+            .stats-bar {
+                justify-content: flex-start; /* 数据左对齐 */
+            }
+            .side-nav a {
+                padding-left: 0;
+            }
+        }
+        @media (max-width: 767px) {
+            .stats-bar {
+                justify-content: center;
+            }
+            .share-item {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- 左侧边栏 / 移动端顶部简介 -->
+        <aside class="sidebar">
+            <img src="https://picsum.photos/seed/moonuncle/200/200" alt="月球大叔" class="avatar">
+            <h1>AI小火箭</h1>
+            <p class="tagline">AI作品集 | AI创作者<br>全栈AI工程师</p>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">关注</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">获赞</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">0</span>
+                    <span class="stat-label">星标</span>
+                </div>
+            </div>
+            <nav class="side-nav">
+                <a href="#about">个人简介</a>
+                <a href="#projects">核心项目</a>
+                <a href="#shares">技术分享</a>
+                <a href="#contact">留言联系</a>
+            </nav>
+        </aside>
+        <!-- 右侧主要内容区域 -->
+        <main class="main-content">
+            <!-- 关于板块 (两行布局) -->
+            <section id="about" class="section-card">
+                <div class="about-item">
+                    <h3>🚀 个人简介</h3>
+                    <p><strong>工作现状：</strong> 现在在某知名科技公司担任大模型工程师，专注于大模型推理优化。</p>
+                    <p style="margin-top: 0.5rem;"><strong>教育背景：</strong> 硕士及本科均毕业于中国某985大学。</p>
+                    <p style="margin-top: 0.5rem;"><strong>社区贡献：</strong> 热衷于在多个技术平台（B站、GitHub）分享AI前沿知识，致力于降低AI系统学习门槛。</p>
+                    <p style="margin-top: 0.5rem;"><strong>工作技能：</strong> 擅长大模型推理全栈优化部署，对AI Infra、MLSys以及大模型（LLM）相关技术有深入的理解和实战经验。</p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">LLM System</span>
+                        <span class="tag">vLLM</span>
+                        <span class="tag">MLSys</span>
+                        <span class="tag">CUDA</span>
+                        <span class="tag">AI Infra</span>
+                    </div>
+                </div>
+            </section>
+            <!-- 项目板块 -->
+            <section id="projects" class="section-card">
+                <h2 class="section-title">核心项目</h2>
+                <div class="projects-grid">
+                    <a href="https://github.com/voidvelocity/nano-vllm-npu" class="project-card-link">
+                        <div class="project-card">
+                            <img src="https://picsum.photos/seed/ai-chat/300/200" alt="Nano-vLLM-NPU" class="project-img">
+                            <div class="project-content">
+                                <h3 class="project-title">Nano-vLLM-NPU</h3>
+                                <p class="project-desc">适配Nano-vLLM至NPU硬件平台，实现国产卡大模型高效推理。</p>
+                                <span class="project-meta">LLM</span>
+                                <span class="project-meta">Nano-vLLM</span>
+                                <span class="project-meta">Flash-Attention</span>
+                                <span class="project-meta">Triton</span>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="project-card">
+                        <img src="https://picsum.photos/seed/ai-img/300/200" alt="CUDA开发实战" class="project-img">
+                        <div class="project-content">
+                            <h3 class="project-title">AI图像生成工具</h3>
+                            <p class="project-desc">集成Stable Diffusion与ControlNet的高效生图工具，专为设计师优化。</p>
+                            <span class="project-meta">AIGC</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://picsum.photos/seed/data-viz/300/200" alt="数据分析平台" class="project-img">
+                        <div class="project-content">
+                            <h3 class="project-title">数据分析平台</h3>
+                            <p class="project-desc">实时数据可视化大屏，支持亿级数据秒级查询，自动化生成日报。</p>
+                            <span class="project-meta">FullStack</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 分享板块 -->
+            <section id="shares" class="section-card">
+                <h2 class="section-title">技术分享</h2>
+                <div class="shares-list">
+                    <a href="#" class="share-item">
+                        <img src="https://picsum.photos/seed/v1/200/140" alt="Thumbnail" class="share-thumb">
+                        <div class="share-info">
+                            <span class="share-title">【Fake】第10话：由浅入深从MLSys迈向LLMSys</span>
+                            <span class="share-meta">技术分享 • 1天前</span>
+                        </div>
+                    </a>
+                    <a href="#" class="share-item">
+                        <img src="https://picsum.photos/seed/v2/200/140" alt="Thumbnail" class="share-thumb">
+                        <div class="share-info">
+                            <span class="share-title">【Fake】全栈AI工程师：零单排AI Sys-第0章</span>
+                            <span class="share-meta">系列课程 • 1周前</span>
+                        </div>
+                    </a>
+                    <a href="#" class="share-item">
+                        <img src="https://picsum.photos/seed/v3/200/140" alt="Thumbnail" class="share-thumb">
+                        <div class="share-info">
+                            <span class="share-title">【Fake】从0单排AI SYS：8个篇章, 4个板块</span>
+                            <span class="share-meta">路线图 • 持续更新</span>
+                        </div>
+                    </a>
+                    <a href="#" class="share-item">
+                        <img src="https://picsum.photos/seed/v4/200/140" alt="Thumbnail" class="share-thumb">
+                        <div class="share-info">
+                            <span class="share-title">【Fake】What is AI Infra? 大模型系统的一些感悟</span>
+                            <span class="share-meta">技术杂谈 • 2周前</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            <!-- 底部 -->
+            <footer id="contact" class="footer-content">
+                <p>欢迎留言交流 AI 技术或合作机会</p>
+                <div style="margin-top: 1rem;">
+                    <a href="#" style="margin: 0 10px; color: var(--primary-color);">GitHub</a>
+                    <a href="#" style="margin: 0 10px; color: var(--primary-color);">Twitter</a>
+                    <a href="#" style="margin: 0 10px; color: var(--primary-color);">Email</a>
+                </div>
+                <p style="margin-top: 2rem; color: #9ca3af; font-size: 0.8rem;">&copy; 2026 AI小火箭. All rights reserved.</p>
+            </footer>
+        </main>
+    </div>
+    <script>
+        // 简单的平滑滚动逻辑（增强用户体验）
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // 更新导航激活状态
+                    document.querySelectorAll('.side-nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
